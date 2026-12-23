@@ -7,6 +7,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F5F6F4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101316" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="峨眉成都行程">
   <title>峨眉山与成都 4日行程单 (12.31 - 01.03)</title>
   <script>
     (() => {
@@ -3133,6 +3135,11 @@
       if (el) el.scrollIntoView({ behavior: 'instant' });
     }
     loadLiveWeather();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

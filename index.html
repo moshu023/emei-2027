@@ -784,9 +784,12 @@
     }
 
     .hd-thumb {
+      -webkit-appearance: none;
+      appearance: none;
       position: relative;
       display: block;
       width: 100%;
+      aspect-ratio: 16 / 10.5;
       padding: 0;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -797,16 +800,18 @@
       text-align: left;
     }
 
-    .hd-thumb img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10.5;
-      object-fit: cover;
-      transition: transform 0.22s ease;
+    .hd-gallery[data-count="1"] .hd-thumb {
+      aspect-ratio: 16 / 9;
     }
 
-    .hd-gallery[data-count="1"] .hd-thumb img {
-      aspect-ratio: 16 / 9;
+    .hd-thumb img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.22s ease;
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -2508,6 +2513,29 @@
       { id: 'p_snack', cat: 'care', title: '巧克力 / 牛肉干小零食（锁进拉链双肩包）', sub: '猴子只抢手提塑料袋，零食绝不外露' }
     ];
 
+    // Multi-CDN zero-VPN image resolver & automatic fallback (VPS <-> jsDelivr <-> local)
+    const IS_GH_IO = location.hostname.endsWith('github.io');
+    const VPS_BASE = 'https://154-23-196-107.plesk.page/';
+    const JSD_BASE = 'https://testingcf.jsdelivr.net/gh/moshu023/emei-2027@main/';
+
+    function primaryImgUrl(relPath) {
+      if (!relPath || relPath.startsWith('data:')) return relPath;
+      return IS_GH_IO ? (VPS_BASE + relPath) : relPath;
+    }
+
+    window.handleImgFallback = function(imgEl) {
+      const rel = imgEl.dataset.rel;
+      if (!rel || rel.startsWith('data:')) return;
+      const step = Number(imgEl.dataset.fbStep || 0);
+      if (step === 0) {
+        imgEl.dataset.fbStep = '1';
+        imgEl.src = JSD_BASE + rel;
+      } else if (step === 1) {
+        imgEl.dataset.fbStep = '2';
+        imgEl.src = IS_GH_IO ? rel : (VPS_BASE + rel);
+      }
+    };
+
     // Registry of photo galleries for Lightbox viewing
     const GALLERY_MAP = new Map();
     function registerGallery(key, photos) {
@@ -2559,7 +2587,7 @@
         <div class="hd-gallery" data-count="${count}">
           ${photos.map((p, idx) => `
             <button type="button" class="hd-thumb" data-gal="${galKey}" data-idx="${idx}" aria-label="查看高清大图：${p.cap}">
-              <img src="${p.src}" alt="${p.cap}" loading="lazy">
+              <img src="${primaryImgUrl(p.src)}" data-rel="${p.src}" alt="${p.cap}" decoding="async" onerror="handleImgFallback(this)">
               <span class="hd-cap">${p.cap}</span>
             </button>
           `).join('')}
@@ -2645,7 +2673,7 @@
         <article class="pass-card num">
           ${p.photos ? `
             <button type="button" class="pass-cover" data-gal="${galKey}" data-idx="0" aria-label="查看实景高清图集：${p.venueTitle}">
-              <img src="${p.photos[0].src}" alt="${p.photos[0].cap}" loading="lazy">
+              <img src="${primaryImgUrl(p.photos[0].src)}" data-rel="${p.photos[0].src}" alt="${p.photos[0].cap}" decoding="async" onerror="handleImgFallback(this)">
               <span class="pass-cover-tag">高清实景 ${p.photos.length} 张</span>
             </button>
           ` : ''}
@@ -2711,7 +2739,10 @@
     function updateLightboxSlide() {
       if (!activeGalPhotos.length) return;
       const item = activeGalPhotos[activeGalIdx];
-      lbImg.src = item.src;
+      lbImg.dataset.rel = item.src;
+      lbImg.dataset.fbStep = '0';
+      lbImg.onerror = () => window.handleImgFallback(lbImg);
+      lbImg.src = primaryImgUrl(item.src);
       lbImg.alt = item.cap;
       lbCaption.textContent = item.cap;
       lbCount.textContent = `${activeGalIdx + 1} / ${activeGalPhotos.length}`;
@@ -3135,6 +3166,14 @@
       if (el) el.scrollIntoView({ behavior: 'instant' });
     }
     loadLiveWeather();
+    // Auto-rescue any stalled image after 4s on cellular networks
+    setTimeout(() => {
+      document.querySelectorAll('img[data-rel]').forEach((img) => {
+        if (!img.complete || img.naturalWidth === 0) {
+          window.handleImgFallback(img);
+        }
+      });
+    }, 4000);
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});

@@ -1,41 +1,10 @@
-const CACHE_NAME = "emei-2027-v13";
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./images/cd-dongjiao.jpg",
-  "./images/cd-heming-tea.jpg",
-  "./images/cd-jiuyanqiao.jpg",
-  "./images/cd-panda.jpg",
-  "./images/cd-peoples-park.jpg",
-  "./images/cd-taikooli.jpg",
-  "./images/food-01-doufunao.jpg",
-  "./images/food-02-kabing.jpg",
-  "./images/food-03-qiaojiao.jpg",
-  "./images/food-04-tianpiya.jpg",
-  "./images/food-05-bbq.jpg",
-  "./images/food-08-guokui.jpg",
-  "./images/food-09-bingfen.jpg",
-  "./images/food-11-danhonggao.jpg",
-  "./images/food-12-youzha.jpg",
-  "./images/food-14-hotpot.jpg",
-  "./images/hero-jinding-snow.jpg",
-  "./images/hotel-cd-atour-ext.jpg",
-  "./images/hotel-cd-atour-room.jpg",
-  "./images/hotel-emei-ext.jpg",
-  "./images/hotel-emei-room.jpg",
-  "./images/hotel-emei-tub.jpg",
-  "./images/scenery-01-jinding.jpg",
-  "./images/scenery-02-aerial.jpg",
-  "./images/scenery-02-cablecar.jpg",
-  "./images/scenery-03-leidongping.jpg",
-  "./images/scenery-03b-snowwalk.jpg",
-  "./images/scenery-06-forest-spring.jpg"
-];
+const CACHE_NAME = "emei-2027-v14";
+const CORE_ASSETS = ["./", "./index.html"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
   );
 });
 
@@ -51,9 +20,14 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  const isSameOrigin = url.origin === self.location.origin;
+  const isMirrorImg = url.pathname.includes("/images/") && (
+    url.hostname === "154-23-196-107.plesk.page" ||
+    url.hostname.endsWith("jsdelivr.net")
+  );
+  if (!isSameOrigin && !isMirrorImg) return;
 
-  if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html")) {
+  if (isSameOrigin && (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html"))) {
     e.respondWith(
       Promise.race([
         fetch(req).then((res) => {
@@ -75,7 +49,7 @@ self.addEventListener("fetch", (e) => {
     caches.match(req).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
-        if (res && res.ok) {
+        if (res && (res.ok || res.type === "opaque")) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, copy));
         }

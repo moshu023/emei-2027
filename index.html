@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F6F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#F5F6F4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101316" media="(prefers-color-scheme: dark)">
   <title>峨眉山与成都 4日行程单 (12.31 - 01.03)</title>
   <script>
@@ -21,20 +22,20 @@
     :root {
       color-scheme: light dark;
 
-      --bg-canvas: light-dark(#F6F7F5, #101316);
+      --bg-canvas: light-dark(#F5F6F4, #101316);
       --bg-surface: light-dark(#FFFFFF, #171B20);
-      --bg-subtle: light-dark(#EEF0ED, #1E242B);
-      --bg-active: light-dark(#E5F2EE, #17312A);
+      --bg-subtle: light-dark(#ECEFED, #1F252C);
+      --bg-active: light-dark(#E3F1EC, #163029);
 
       --text-primary: light-dark(#14171A, #F1F4F6);
-      --text-secondary: light-dark(#4D555E, #A2ABB5);
-      --text-muted: light-dark(#6C7580, #7D8792);
+      --text-secondary: light-dark(#4B535C, #A3ACB6);
+      --text-muted: light-dark(#6A737D, #7E8894);
 
-      --border-subtle: light-dark(#E2E5E2, #262C34);
-      --border-strong: light-dark(#C9CFCA, #363F4A);
+      --border-subtle: light-dark(#E1E4E1, #262C34);
+      --border-strong: light-dark(#C6CCC7, #38414C);
 
       --accent-pine: light-dark(#0E6951, #3EC49E);
-      --accent-pine-fg: light-dark(#FFFFFF, #09221A);
+      --accent-pine-fg: light-dark(#FFFFFF, #08221A);
 
       --track-her-bg: light-dark(#FCECE8, #351D19);
       --track-her-fg: light-dark(#A63721, #F59B88);
@@ -42,11 +43,13 @@
       --track-him-bg: light-dark(#E8F1FA, #18293A);
       --track-him-fg: light-dark(#19558E, #80B9F4);
 
-      --track-duo-bg: light-dark(#E6F3EE, #152E27);
+      --track-duo-bg: light-dark(#E5F3EE, #152E27);
       --track-duo-fg: light-dark(#0D634C, #5ED2B1);
 
-      --warn-bg: light-dark(#FBF3E4, #312714);
-      --warn-fg: light-dark(#8A5307, #F0BE6D);
+      --ticket-head-rail: light-dark(#EEF4FA, #182432);
+      --ticket-head-rail-fg: light-dark(#174B7E, #8BC0F7);
+      --ticket-head-stay: light-dark(#EEF5F1, #162923);
+      --ticket-head-stay-fg: light-dark(#0F5E48, #6AD4B5);
 
       --radius-sm: 6px;
       --radius-md: 10px;
@@ -73,7 +76,7 @@
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       -webkit-text-size-adjust: 100%;
-      scroll-padding-top: 124px;
+      scroll-padding-top: 136px;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -84,7 +87,7 @@
 
     body {
       margin: 0;
-      padding: 0 0 env(safe-area-inset-bottom, 24px);
+      padding: 0 0 env(safe-area-inset-bottom, 28px);
       background-color: var(--bg-canvas);
       color: var(--text-primary);
     }
@@ -121,7 +124,7 @@
     .app-shell {
       max-width: 680px;
       margin: 0 auto;
-      padding: 0 16px 48px;
+      padding: 0 16px 52px;
     }
 
     /* Sticky Compact Chrome */
@@ -139,6 +142,11 @@
       transform: translateY(-54px);
     }
 
+    .sticky-chrome.is-hidden .topbar {
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .chrome-inner {
       max-width: 680px;
       margin: 0 auto;
@@ -151,6 +159,7 @@
       justify-content: space-between;
       gap: 10px;
       min-height: 36px;
+      transition: opacity 0.16s ease;
     }
 
     .trip-heading {
@@ -379,7 +388,7 @@
       white-space: nowrap;
     }
 
-    /* Person Filter Row inside Timeline */
+    /* Person Filter Row */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -469,7 +478,7 @@
 
     .tl-item {
       display: grid;
-      grid-template-columns: 54px 28px minmax(0, 1fr);
+      grid-template-columns: 52px 28px minmax(0, 1fr);
       column-gap: 10px;
       position: relative;
     }
@@ -567,7 +576,7 @@
 
     /* Right Content Column */
     .tl-body {
-      padding: 14px 0 16px;
+      padding: 14px 0 18px;
       border-bottom: 1px solid var(--border-subtle);
       min-width: 0;
     }
@@ -617,11 +626,6 @@
       color: var(--track-duo-fg);
     }
 
-    .badge-warn {
-      background-color: var(--warn-bg);
-      color: var(--warn-fg);
-    }
-
     .spec-row {
       display: flex;
       flex-wrap: wrap;
@@ -640,8 +644,193 @@
       font-weight: 550;
     }
 
+    /* Inline Compact Boarding Stub on Timeline Train/Flight Nodes */
+    .mini-pass {
+      margin-top: 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .mini-pass-route {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px 9px;
+    }
+
+    .mini-pass-end {
+      text-align: right;
+    }
+
+    .mini-pass-time {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .mini-pass-stn {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.75rem;
+      font-weight: 550;
+      color: var(--text-secondary);
+    }
+
+    .mini-pass-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 78px;
+    }
+
+    .mini-pass-code {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-pine);
+      letter-spacing: 0.02em;
+    }
+
+    .mini-pass-line {
+      position: relative;
+      width: 68px;
+      height: 1.5px;
+      background-color: var(--border-strong);
+    }
+
+    .mini-pass-line::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -3px;
+      width: 6px;
+      height: 6px;
+      border-top: 1.5px solid var(--border-strong);
+      border-right: 1.5px solid var(--border-strong);
+      transform: rotate(45deg);
+    }
+
+    .mini-pass-dur {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+    }
+
+    .mini-pass-stub {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding: 7px 12px;
+      border-top: 1px dashed var(--border-strong);
+      background-color: var(--bg-subtle);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-pass-stub strong {
+      color: var(--text-primary);
+      font-weight: 650;
+    }
+
+    /* Inline HD Photo Gallery inside Timeline (Hotels, Sights, Food) */
+    .hd-gallery {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hd-gallery[data-count="1"] {
+      grid-template-columns: 1fr;
+    }
+
+    .hd-gallery[data-count="2"],
+    .hd-gallery[data-count="3"],
+    .hd-gallery[data-count="4"] {
+      grid-auto-flow: column;
+      grid-auto-columns: 82%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .hd-gallery[data-count="2"]::-webkit-scrollbar,
+    .hd-gallery[data-count="3"]::-webkit-scrollbar,
+    .hd-gallery[data-count="4"]::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 560px) {
+      .hd-gallery[data-count="2"],
+      .hd-gallery[data-count="4"] {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow-x: visible;
+      }
+      .hd-gallery[data-count="3"] {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        overflow-x: visible;
+      }
+    }
+
+    .hd-thumb {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-subtle);
+      cursor: zoom-in;
+      scroll-snap-align: start;
+      text-align: left;
+    }
+
+    .hd-thumb img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      object-fit: cover;
+      transition: transform 0.22s ease;
+    }
+
+    .hd-gallery[data-count="1"] .hd-thumb img {
+      aspect-ratio: 16 / 9;
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .hd-thumb:hover img {
+        transform: scale(1.025);
+      }
+    }
+
+    .hd-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 9px 6px;
+      background: linear-gradient(to top, rgba(10, 14, 18, 0.76), rgba(10, 14, 18, 0));
+      color: #F7F9FA;
+      font-size: 0.75rem;
+      font-weight: 550;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .tl-note {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
       font-size: 0.875rem;
       line-height: 1.55;
       color: var(--text-secondary);
@@ -683,7 +872,7 @@
       color: var(--accent-pine);
     }
 
-    /* Native Details Accordion inside Timeline */
+    /* Native Details Accordion */
     details.tl-more {
       margin-top: 8px;
     }
@@ -738,16 +927,9 @@
       color: var(--text-primary);
     }
 
-    .more-photo {
-      display: block;
-      width: 100%;
-      max-height: 176px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-      margin-top: 8px;
-    }
-
-    /* View 2: Tickets & Bookings Ledger */
+    /* =====================================================================
+       VIEW 2: AUTHENTIC BOARDING PASSES & HOTEL VOUCHERS UI
+       ===================================================================== */
     .section-head-bar {
       display: flex;
       align-items: center;
@@ -779,46 +961,246 @@
       cursor: pointer;
     }
 
-    .ledger-list {
-      list-style: none;
-      margin: 12px 0 0;
-      padding: 0;
-      border: 1px solid var(--border-subtle);
+    .pass-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .pass-card {
+      position: relative;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       background-color: var(--bg-surface);
       overflow: hidden;
     }
 
-    .ledger-item {
-      padding: 14px 16px;
+    .pass-cover {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
       border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
+      cursor: zoom-in;
+      text-align: left;
     }
 
-    .ledger-item:last-child {
-      border-bottom: 0;
+    .pass-cover img {
+      display: block;
+      width: 100%;
+      height: 172px;
+      object-fit: cover;
     }
 
-    .ledger-top {
+    .pass-cover-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background-color: rgba(14, 18, 22, 0.72);
+      color: #F4F7F9;
+      font-size: 0.75rem;
+      font-weight: 550;
+    }
+
+    .pass-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding: 9px 16px;
       font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .pass-top.is-rail {
+      background-color: var(--ticket-head-rail);
+      color: var(--ticket-head-rail-fg);
+    }
+
+    .pass-top.is-stay {
+      background-color: var(--ticket-head-stay);
+      color: var(--ticket-head-stay-fg);
+    }
+
+    .pass-carrier {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pass-carrier .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .pass-main {
+      padding: 14px 16px 12px;
+    }
+
+    .pass-route-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pass-col-end {
+      text-align: right;
+    }
+
+    .pass-big-val {
+      display: block;
+      font-size: 1.4375rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .pass-big-val.is-date {
+      font-size: 1.1875rem;
+    }
+
+    .pass-place {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .pass-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 92px;
+    }
+
+    .pass-code-pill {
+      padding: 1px 8px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pass-arrow {
+      position: relative;
+      width: 80px;
+      height: 1.5px;
+      background-color: var(--border-strong);
+    }
+
+    .pass-arrow::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -3.5px;
+      width: 7px;
+      height: 7px;
+      border-top: 1.5px solid var(--border-strong);
+      border-right: 1.5px solid var(--border-strong);
+      transform: rotate(45deg);
+    }
+
+    .pass-sub-dur {
+      font-size: 0.6875rem;
       color: var(--text-muted);
     }
 
-    .ledger-title {
-      margin: 4px 0 0;
-      font-size: 0.9375rem;
+    .pass-venue-title {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Perforated Tear Line with Side Punch Notches */
+    .pass-tear {
+      position: relative;
+      height: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-tear::before,
+    .pass-tear::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-canvas);
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .pass-tear::before {
+      left: -9px;
+    }
+
+    .pass-tear::after {
+      right: -9px;
+    }
+
+    .pass-tear-line {
+      width: 100%;
+      margin: 0 12px;
+      border-top: 1.5px dashed var(--border-strong);
+    }
+
+    .pass-stub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 4px 16px 12px;
+    }
+
+    .stub-cell-label {
+      display: block;
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+    }
+
+    .stub-cell-val {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8125rem;
       font-weight: 650;
       color: var(--text-primary);
     }
 
-    .ledger-note {
-      margin: 6px 0 0;
-      font-size: 0.8125rem;
+    .stub-cell-val.is-accent {
+      color: var(--accent-pine);
+    }
+
+    .pass-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
+      font-size: 0.75rem;
       color: var(--text-secondary);
-      line-height: 1.5;
+    }
+
+    .pass-foot-note {
+      flex: 1;
+      min-width: 190px;
+      line-height: 1.45;
     }
 
     /* View 3: Packing Checklist */
@@ -936,7 +1318,7 @@
     }
 
     dialog.wx-dialog::backdrop {
-      background: rgba(10, 14, 18, 0.48);
+      background: rgba(10, 14, 18, 0.52);
     }
 
     .dlg-head {
@@ -1014,6 +1396,109 @@
       margin-top: 14px;
     }
 
+    /* Fullscreen HD Photo Lightbox Dialog */
+    dialog.lb-dialog {
+      width: min(96vw, 880px);
+      max-height: 92vh;
+      margin: auto;
+      padding: 0;
+      border: 1px solid #2C333B;
+      border-radius: var(--radius-lg);
+      background-color: #0D1013;
+      color: #F3F5F7;
+      overflow: hidden;
+    }
+
+    dialog.lb-dialog::backdrop {
+      background: rgba(6, 8, 10, 0.86);
+    }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #222830;
+    }
+
+    .lb-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lb-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lb-count {
+      font-size: 0.75rem;
+      color: #9BA4AE;
+    }
+
+    .lb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid #2F3742;
+      background-color: #181D23;
+      color: #F3F5F7;
+      cursor: pointer;
+    }
+
+    .lb-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #090B0D;
+      min-height: 240px;
+      max-height: calc(92vh - 56px);
+    }
+
+    .lb-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(92vh - 56px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(15, 19, 24, 0.72);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lb-prev {
+      left: 10px;
+    }
+
+    .lb-next {
+      right: 10px;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1050,6 +1535,18 @@
       .day-header {
         flex-wrap: wrap;
         gap: 4px 10px;
+      }
+      .pass-big-val {
+        font-size: 1.25rem;
+      }
+      .pass-big-val.is-date {
+        font-size: 1.0625rem;
+      }
+      .pass-center {
+        min-width: 78px;
+      }
+      .pass-arrow {
+        width: 64px;
       }
     }
   </style>
@@ -1100,8 +1597,15 @@
         <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/>
         <circle cx="12" cy="11" r="2"/>
       </symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24">
+        <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 0 0 3V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a1.5 1.5 0 0 0 0-3V9z"/>
+        <path d="M10 7v10"/>
+      </symbol>
       <symbol id="i-chevron" viewBox="0 0 24 24">
         <path d="M9 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="M15 18l-6-6 6-6"/>
       </symbol>
       <symbol id="i-copy" viewBox="0 0 24 24">
         <rect x="9" y="9" width="11" height="11" rx="2"/>
@@ -1184,7 +1688,7 @@
         <span class="now-badge num" id="now-badge">行前准备</span>
         <span class="now-text" id="now-text">机票、高铁、门票索道与两城住宿均已锁定</span>
       </div>
-      <button type="button" class="now-action" id="now-action">看清单</button>
+      <button type="button" class="now-action" id="now-action">看车票</button>
     </div>
 
     <!-- VIEW 1: TIMELINE -->
@@ -1201,16 +1705,16 @@
       <div id="timeline-root"></div>
     </section>
 
-    <!-- VIEW 2: CONFIRMED TICKETS & HOTELS -->
+    <!-- VIEW 2: CONFIRMED TICKETS & HOTELS (BOARDING PASS & VOUCHER UI) -->
     <section id="panel-tickets" role="tabpanel" aria-labelledby="tab-tickets" hidden>
       <div class="section-head-bar">
-        <h2>已出票车次与酒店凭证</h2>
+        <h2>电子车票与酒店确认单</h2>
         <button type="button" class="primary-btn" id="btn-copy-itinerary">
           <svg class="icon"><use href="#i-copy"/></svg>
           复制文字版
         </button>
       </div>
-      <ul class="ledger-list" id="ledger-root"></ul>
+      <div class="pass-stack" id="passes-root"></div>
     </section>
 
     <!-- VIEW 3: PACKING CHECKLIST -->
@@ -1283,6 +1787,28 @@
     </div>
   </dialog>
 
+  <!-- FULLSCREEN HD PHOTO LIGHTBOX DIALOG -->
+  <dialog class="lb-dialog" id="lb-dialog" closedby="any" aria-label="高清大图预览">
+    <div class="lb-top">
+      <span class="lb-caption" id="lb-caption">高清实景</span>
+      <div class="lb-right">
+        <span class="lb-count num" id="lb-count">1 / 1</span>
+        <button type="button" class="lb-btn" id="lb-close" aria-label="关闭大图">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="上一张">
+        <svg class="icon"><use href="#i-chevron-left"/></svg>
+      </button>
+      <img id="lb-img" src="images/hero-jinding-snow.jpg" alt="3077m 金顶十方普贤雪后云海全景">
+      <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一张">
+        <svg class="icon"><use href="#i-chevron"/></svg>
+      </button>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1325,8 +1851,17 @@
             icon: 'i-plane',
             booked: true,
             title: '飞抵成都天府 T2 → 地铁赴成都东站',
-            specs: ['20寸登机箱免托运', '18号线到底换7号线', '全程约55分钟 ¥11'],
-            note: '落地顺负一层指示牌坐地铁18号线（快车33分钟/普车42分钟）到底火车南站，站内换7号线内环坐6站（15分钟）即达成都东客站，预留了1小时以上缓冲。',
+            ticket: {
+              fromTime: '早班机',
+              fromStn: '深圳宝安 T3',
+              code: '直飞天府',
+              dur: '20寸免托运',
+              toTime: '11:55',
+              toStn: '成都天府 T2',
+              stubLeft: '接驳：<strong>负一层地铁18转7号线</strong>',
+              stubRight: '耗时：<strong>55分钟 ¥11 抵东站</strong>'
+            },
+            note: '落地顺负一层指示牌坐地铁18号线（快车33分钟/普车42分钟）到底火车南站，站内换7号线内环坐6站（15分钟）于 13:38 左右抵成都东客站。',
             moreLabel: '登机安检提醒',
             moreList: [
               '<strong>禁带随身冰爪：</strong>带钢齿冰爪过不了深圳机场随身安检，由女方高铁带或到峨眉山脚超市 ¥15 买。',
@@ -1344,8 +1879,17 @@
             icon: 'i-train',
             booked: true,
             title: 'T8578 沙坪坝 → 峨眉山站',
-            specs: ['3B 检票口', '07车 13F 靠窗', '终点三字峨眉山站下'],
-            note: '注意倒数第二站两字「峨眉」（15:04）千万别下车，坐到终点三字「峨眉山站」。15:15 先到后打车 8 分钟去峨眉山大酒店办入住。',
+            ticket: {
+              fromTime: '12:10',
+              fromStn: '重庆沙坪坝',
+              code: 'T8578',
+              dur: '3h05m',
+              toTime: '15:15',
+              toStn: '峨眉山站',
+              stubLeft: '检票口：<strong>3B 检票口</strong>',
+              stubRight: '席位：<strong>07车 13F 靠窗</strong>'
+            },
+            note: '倒数第二站两字「峨眉」（15:04）千万别下车，坐到终点三字「峨眉山站」。15:15 先到后打车 8 分钟去峨眉山大酒店办入住。',
             links: [{ label: '峨眉山站', url: amap('峨眉山站', '峨眉山') }]
           },
           {
@@ -1358,8 +1902,17 @@
             icon: 'i-train',
             booked: true,
             title: 'K6205 成都东 → 峨眉山站',
-            specs: ['车程 1小时22分', '终点三字峨眉山站下'],
-            note: '可在成都东站候车层顺手解决简餐。同样认准终点三字「峨眉山站」下车，出站打车 8 分钟到酒店汇合。',
+            ticket: {
+              fromTime: '14:43',
+              fromStn: '成都东站',
+              code: 'K6205',
+              dur: '1h22m',
+              toTime: '16:05',
+              toStn: '峨眉山站',
+              stubLeft: '乘车：<strong>刷二代身份证</strong>',
+              stubRight: '下车：<strong>终点三字峨眉山站</strong>'
+            },
+            note: '成都东站留有1小时缓冲可顺手买简餐。同样认准终点三字「峨眉山站」下车，出站打车 8 分钟到酒店汇合。',
             links: [{ label: '峨眉山站', url: amap('峨眉山站', '峨眉山') }]
           },
           {
@@ -1372,8 +1925,13 @@
             icon: 'i-hotel',
             booked: true,
             title: '入住峨眉山大酒店（静雅北苑汤屋）',
-            specs: ['北苑7楼顶层 50㎡', '深井天然真氡硫温泉', '距客运中心步行4分钟'],
-            note: '09:30–17:00 亦可提前致电酒店前台预约高铁站免费接站。酒店出门平路 350 米就是明早乘观光车的峨眉山旅游客运中心。',
+            specs: ['北苑7楼顶层 50㎡', '2.2米特大床 + 独享泡池', '距客运中心步行4分钟'],
+            photos: [
+              { src: 'images/hotel-emei-room.jpg', cap: '静雅北苑汤屋 · 50㎡顶层客房' },
+              { src: 'images/hotel-emei-tub.jpg', cap: '汤屋入户天然真氡硫泡池' },
+              { src: 'images/hotel-emei-ext.jpg', cap: '峨眉山大酒店 · 距车站350米' }
+            ],
+            note: '09:30–17:00 亦可提前致电酒店前台约高铁接站。酒店出门平路 350 米即达明早乘观光车的峨眉山旅游客运中心。',
             links: [
               { label: '峨眉山大酒店', url: amap('峨眉山大酒店', '峨眉山') },
               { label: '旅游客运中心', url: amap('峨眉山旅游客运中心', '峨眉山') }
@@ -1390,14 +1948,18 @@
             booked: false,
             title: '跨年晚餐：报国寺老格兜 或 马路桥跷脚牛肉+烧烤',
             specs: ['老格兜步行可达', '马路桥打车8分钟'],
-            note: '想省步数就在报国寺吃老格兜饭店；想吃烟火夜市打车 8 分钟去马路桥吃草本汤跷脚牛肉配炭火烧烤，开两瓶玻璃瓶「峨眉雪」。',
+            photos: [
+              { src: 'images/food-03-qiaojiao.jpg', cap: '马路桥非遗草本汤跷脚牛肉' },
+              { src: 'images/food-05-bbq.jpg', cap: '老矿机厂猛火炭烤五花肉' },
+              { src: 'images/food-04-tianpiya.jpg', cap: '现斩琥珀脆皮卤香甜皮鸭' }
+            ],
+            note: '想省步数就在报国寺吃老格兜饭店；想吃地道夜市打车 8 分钟去马路桥吃草本汤跷脚牛肉配炭火烧烤，开两瓶玻璃瓶「峨眉雪」。',
             moreLabel: '点单参考',
             moreList: [
               '<strong>报国寺老格兜饭店：</strong>鳝丝加面、现斩半只甜皮鸭。',
               '<strong>马路桥老地方跷脚牛肉：</strong>中锅牛肉+牛舌+脆毛肚（先盛原汤加芹菜碎），顺点一份肥肠血旺。',
               '<strong>老矿机厂炭火烧烤：</strong>爆油五花肉、爽脆鼻筋、包浆豆腐，配冰镇玻璃瓶峨眉雪荔枝汽水。'
             ],
-            photo: 'images/food-05-bbq.jpg',
             links: [
               { label: '老格兜饭店', url: amap('老格兜饭店', '峨眉山') },
               { label: '马路桥跷脚牛肉', url: amap('马路桥老地方跷脚牛肉', '峨眉山') }
@@ -1413,14 +1975,17 @@
             icon: 'i-spring',
             booked: false,
             title: '北苑汤屋入户 41°C 真氡私汤跨年',
-            specs: ['私密独立泡池', '23:00 早睡蓄力'],
-            note: '回房泡深井天然氡硫温泉（夜宵烧烤也可直接点外卖送酒店），每次浸泡 15–20 分钟喝温水补水，早点休息备战明早金顶。',
+            specs: ['深井天然氡硫原汤', '23:00 早睡蓄力'],
+            photos: [
+              { src: 'images/hotel-emei-tub.jpg', cap: '汤屋入户大理石真氡私汤泡池' },
+              { src: 'images/scenery-06-forest-spring.jpg', cap: '报国寺片区森林氡温泉夜景' }
+            ],
+            note: '回房独享深井天然氡硫温泉入户泡池（夜宵烧烤也可直接点外卖送至酒店），每次浸泡 15–20 分钟喝温水补水，早睡备战明早金顶。',
             moreLabel: '相机防雾提醒',
             moreList: [
               '<strong>大疆防起雾：</strong>拍水面热气前先把裸机镜头在温水里浸 3 秒升温，镜片不挂水珠。',
-              '<strong>CCD 避水汽：</strong>老 CCD 不防水防潮，切勿带近汤池水汽。'
+              '<strong>CCD 避水汽：</strong>老 CCD 不防潮，切勿带近汤池水汽。'
             ],
-            photo: 'images/scenery-05-private-spring.jpg',
             links: []
           }
         ]
@@ -1455,8 +2020,17 @@
             icon: 'i-bus',
             booked: true,
             title: '全山观光车：报国寺客运中心 → 雷洞坪',
-            specs: ['已约 07:00–08:00 时段', '刷实体身份证过闸', '盘山约 90分钟'],
-            note: '08:00 前到站随到随上滚动发车，直达海拔 2430m 雷洞坪下车。万一早起超时，在微信「峨眉山旅游官方平台」小程序订单里免费改签下一时段即可。',
+            ticket: {
+              fromTime: '07:00-08:00',
+              fromStn: '报国寺客运中心',
+              code: '全山观光车',
+              dur: '盘山90分钟',
+              toTime: '09:20',
+              toStn: '雷洞坪 (2430m)',
+              stubLeft: '核验：<strong>刷二代身份证原件</strong>',
+              stubRight: '套票：<strong>¥500 双人已付</strong>'
+            },
+            note: '08:00 前到站随到随上滚动发车。万一早起超时，在微信「峨眉山旅游官方平台」小程序订单里免费改签下一时段即可。',
             links: []
           },
           {
@@ -1469,7 +2043,12 @@
             icon: 'i-cable',
             booked: true,
             title: '雷洞坪套冰爪徒步 → 接引殿乘金顶索道',
-            specs: ['1.5km 结冰步道', '金顶索道上行 5分钟'],
+            specs: ['1.5km 雾凇雪阶', '金顶索道上行 5分钟'],
+            photos: [
+              { src: 'images/scenery-02-cablecar.jpg', cap: '金顶往返索道 · 5分钟穿云直上' },
+              { src: 'images/scenery-03-leidongping.jpg', cap: '雷洞坪至接引殿高山雾凇雪林' },
+              { src: 'images/scenery-03b-snowwalk.jpg', cap: '1.5公里雪阶步道（需套冰爪）' }
+            ],
             note: '雷洞坪下车先套好 10 齿锰钢冰爪，走 1.5 公里台阶到接引殿（2540m），刷身份证乘金顶索道穿云直上。沿途遇猴切勿手提塑料袋或翻包喂食。',
             links: []
           },
@@ -1484,13 +2063,17 @@
             booked: false,
             title: '3077m 金顶：十方普贤、华藏寺与新年云海',
             specs: ['海拔 3077m', '戴墨镜防雪盲', '手机/CCD贴暖宝宝'],
+            photos: [
+              { src: 'images/hero-jinding-snow.jpg', cap: '3077m 金顶十方普贤雪后云海' },
+              { src: 'images/scenery-01-jinding.jpg', cap: '十方普贤金像与翻滚云海' },
+              { src: 'images/scenery-02-aerial.jpg', cap: '金顶华藏寺与万丈悬崖鸟瞰' }
+            ],
             note: '冬季上午逆温层稳，阳光照亮十方普贤金像与翻滚白浪云海比清晨暗光更出片，晴天可远眺贡嘎雪山。低温掉电快，CCD 拍完立刻揣回贴暖宝宝的内袋。',
             moreLabel: '金顶拍摄机位',
             moreList: [
               '<strong>穿云延时：</strong>索道轿厢靠前窗用大疆录制冲出云海瞬间。',
               '<strong>避开人群：</strong>十方普贤侧面台阶低机位仰拍金佛与蓝天白雪同框。'
             ],
-            photo: 'images/scenery-01-jinding.jpg',
             links: [{ label: '金顶十方普贤', url: amap('峨眉山金顶十方普贤', '峨眉山') }]
           },
           {
@@ -1518,6 +2101,12 @@
             booked: false,
             title: '东门美食街慢逛觅食',
             specs: ['留足 2小时宽裕时间', '人均 ¥30 吃饱'],
+            photos: [
+              { src: 'images/food-01-doufunao.jpg', cap: '东门蛋冲牛肉酥肉豆腐脑' },
+              { src: 'images/food-02-kabing.jpg', cap: '现蒸肥肠与牛肉夹饼（咔饼）' },
+              { src: 'images/food-09-bingfen.jpg', cap: '手搓翻砂老红糖三鲜冰粉' },
+              { src: 'images/food-08-guokui.jpg', cap: '现烤黑芝麻流心红糖锅盔' }
+            ],
             note: '下山打车 10 分钟到市区东门老街吃热乎小吃回血，因为锁的是 18:30 的火车，下午完全不赶时间。',
             moreLabel: '东门必吃点单',
             moreList: [
@@ -1526,7 +2115,6 @@
               '<strong>串妹花式冰粉：</strong>手搓古法翻砂红糖三鲜冰粉。',
               '<strong>街口吊炉锅盔：</strong>现烤流心黑芝麻红糖锅盔（咬开防烫嘴）。'
             ],
-            photo: 'images/food-01-doufunao.jpg',
             links: [
               { label: '东门豆腐脑', url: amap('东门豆腐脑', '峨眉山') },
               { label: '串妹花式冰粉', url: amap('串妹花式冰粉', '峨眉山') }
@@ -1556,8 +2144,17 @@
             icon: 'i-train',
             booked: true,
             title: 'K6200 峨眉山 → 成都东',
-            specs: ['车程 1小时16分', '一站直达成都东'],
-            note: '傍晚直达成都东站，今晚起在成都连住两晚不用再搬行李箱。',
+            ticket: {
+              fromTime: '18:30',
+              fromStn: '峨眉山站',
+              code: 'K6200',
+              dur: '1h16m',
+              toTime: '19:46',
+              toStn: '成都东站',
+              stubLeft: '乘车：<strong>双人已出票</strong>',
+              stubRight: '接驳：<strong>不出站转地铁2号线</strong>'
+            },
+            note: '一站直达成都东站，今晚起在成都连住两晚不用再搬行李箱。',
             links: []
           },
           {
@@ -1570,8 +2167,13 @@
             icon: 'i-hotel',
             booked: true,
             title: '入住成都九眼桥东大路地铁站亚朵酒店（连住2晚）',
-            specs: ['地铁2号线 3站/8分钟', '东大路站即达'],
-            note: '成都东站不出地面转地铁 2 号线（犀浦方向）坐 3 站到东大路站即达。放好行李可散步去九眼桥安顺廊桥看夜景吃夜宵。',
+            specs: ['地铁2号线 3站/8分钟', '连住2晚零搬箱'],
+            photos: [
+              { src: 'images/hotel-cd-atour-room.jpg', cap: '成都东大路亚朵 · 全景落地窗客房' },
+              { src: 'images/cd-jiuyanqiao.jpg', cap: '夜间散步 · 九眼桥安顺廊桥夜景' },
+              { src: 'images/hotel-cd-atour-ext.jpg', cap: '成都九眼桥东大路地铁站亚朵外观' }
+            ],
+            note: '成都东站不出地面转地铁 2 号线（犀浦方向）坐 3 站到东大路站即达。放好行李可散步去九眼桥安顺廊桥看锦江夜景吃夜宵。',
             links: [
               { label: '成都东大路亚朵', url: amap('成都九眼桥东大路地铁站亚朵酒店', '成都') },
               { label: '九眼桥安顺廊桥', url: amap('安顺廊桥', '成都') }
@@ -1596,7 +2198,12 @@
             booked: false,
             title: '人民公园鹤鸣茶社盖碗茶（或大熊猫基地）',
             specs: ['地铁2号线直达人民公园', '零赶车自然醒'],
-            note: '睡到自然醒坐 2 号线去人民公园鹤鸣茶社坐竹椅喝盖碗茶、体验采耳，配钟水饺与甜水面。（若想看熊猫花花，则提前约大熊猫基地上午票 08:30 入园）',
+            photos: [
+              { src: 'images/cd-heming-tea.jpg', cap: '人民公园鹤鸣茶社青花盖碗茶' },
+              { src: 'images/cd-peoples-park.jpg', cap: '百年鹤鸣茶社湖畔竹椅茶座' },
+              { src: 'images/cd-panda.jpg', cap: '备选路线 · 成都大熊猫基地' }
+            ],
+            note: '睡到自然醒坐 2 号线去人民公园鹤鸣茶社坐竹椅喝盖碗茶、体验采耳，配钟水饺与甜水面。（若想看熊猫，则提前约大熊猫基地上午票 08:30 入园）',
             links: [
               { label: '人民公园鹤鸣茶社', url: amap('鹤鸣茶社', '成都') },
               { label: '成都大熊猫基地', url: amap('成都大熊猫繁育研究基地', '成都') }
@@ -1612,7 +2219,12 @@
             icon: 'i-pin',
             booked: false,
             title: '东郊记忆复古街拍 & 建设路小吃街',
-            specs: ['CCD 红砖工业风出片', '16:30 线上取号火锅'],
+            specs: ['红砖成都墙 CCD 出片', '16:30 线上取号火锅'],
+            photos: [
+              { src: 'images/cd-dongjiao.jpg', cap: '东郊记忆红砖「成都」打卡墙' },
+              { src: 'images/food-12-youzha.jpg', cap: '建设路小吃街风味炸串排骨' },
+              { src: 'images/food-11-danhonggao.jpg', cap: '老成都街头现烤脆边蛋烘糕' }
+            ],
             note: '东郊记忆「成都」大字红砖墙、绿皮火车头与买手店很适合 CCD 街拍；步行去隔壁建设路吃傅记排骨、烤苕皮、锅巴土豆。16:30 记得先在微信取号五里关火锅。',
             links: [
               { label: '东郊记忆', url: amap('东郊记忆', '成都') },
@@ -1630,12 +2242,15 @@
             booked: false,
             title: '望平街滨河路 → 太古里 IFS → 五里关牛油老火锅',
             specs: ['避开春熙路正街拉客店', '2号线2站回亚朵'],
+            photos: [
+              { src: 'images/food-14-hotpot.jpg', cap: '成都社区九宫格牛油老火锅' },
+              { src: 'images/cd-taikooli.jpg', cap: '成都远洋太古里与天府熊猫塔' }
+            ],
             note: '傍晚逛锦江边望平街香香巷与太古里 IFS 爬墙熊猫，晚餐吃提前排好号的五里关火锅，饭后坐地铁 2 号线回东大路亚朵。',
             moreLabel: '火锅点单参考',
             moreList: [
               '<strong>锅底与招牌：</strong>微辣红白鸳鸯锅 + 鲜撕毛肚 + 卤肥肠 + 屠场鹅肠 + 鲜鸭血 + 手搓红糖冰粉。'
             ],
-            photo: 'images/food-14-hotpot.jpg',
             links: [
               { label: '远洋太古里', url: amap('成都远洋太古里', '成都') },
               { label: '望平街', url: amap('望平街', '成都') }
@@ -1673,7 +2288,16 @@
             icon: 'i-train',
             booked: true,
             title: 'T7 成都东 → 深圳北',
-            specs: ['一车直达 7小时54分', '当晚回深圳休息'],
+            ticket: {
+              fromTime: '10:41',
+              fromStn: '成都东站',
+              code: 'T7',
+              dur: '7h54m',
+              toTime: '18:35',
+              toStn: '深圳北站',
+              stubLeft: '状态：<strong>已出票一车直达</strong>',
+              stubRight: '返抵：<strong>周日傍晚回深圳休息</strong>'
+            },
             note: '直达深圳北站回南山，车上可用 Type-C 双槽读卡器把四天的 CCD 与大疆原片导入手机。',
             links: []
           },
@@ -1687,70 +2311,179 @@
             icon: 'i-train',
             booked: false,
             title: 'G8507 成都东 → 沙坪坝 → 轨道回铜梁',
-            specs: ['高铁 1小时02分抵沙坪坝', '1号线换璧铜线回龙城天街'],
-            note: '11:46 抵沙坪坝站走站内地下通道换地铁 1 号线至璧山站，同站换璧铜线回铜梁。（若想下午再走，亦可选 12:20 G8511 或 15:54 G8517）',
+            ticket: {
+              fromTime: '10:44',
+              fromStn: '成都东站',
+              code: 'G8507',
+              dur: '1h02m',
+              toTime: '11:46',
+              toStn: '重庆沙坪坝',
+              stubLeft: '换乘：<strong>地下通道进地铁1号线</strong>',
+              stubRight: '抵家：<strong>璧山站换璧铜线回铜梁</strong>'
+            },
+            note: '与男方 T7 几乎同刻发车（若想下午再走，亦可选 12:20 G8511 或 15:54 G8517），沙坪坝站内换 1 号线至璧山转璧铜线回铜梁龙城天街。',
             links: []
           }
         ]
       }
     ];
 
-    const BOOKINGS = [
+    // 7 Authentic Boarding Passes & Hotel/Scenic Vouchers
+    const PASSES = [
       {
-        when: '12/31 周四 12:10 – 15:15',
-        badge: '她 · 已出票',
-        badgeCls: 'badge-her',
-        title: 'T8578 沙坪坝 → 峨眉山站',
-        specs: ['3B 检票口', '07车 13F 二等座靠窗'],
-        note: '10:30 铜梁龙城天街站乘璧铜线(27m)→璧山换1号线(36m)→沙坪坝地下通道进站。倒数第二站两字「峨眉」勿下，终点三字「峨眉山站」下。'
+        kind: 'rail',
+        icon: 'i-train',
+        carrier: '12306 铁路电子客票 · 2026-12-31 周四',
+        status: '她 · 已出票',
+        fromVal: '12:10',
+        fromPlace: '重庆沙坪坝',
+        code: 'T8578',
+        subDur: '历时 3h05m',
+        toVal: '15:15',
+        toPlace: '峨眉山站',
+        cells: [
+          { k: '检票口', v: '3B 检票口', accent: true },
+          { k: '车厢席位', v: '07车 13F 靠窗', accent: true },
+          { k: '前序轨道', v: '璧铜线转1号线' }
+        ],
+        note: '10:30 龙城天街乘璧铜线→璧山换1号线→沙坪坝地下通道进站。倒数第二站两字「峨眉」勿下，终点三字「峨眉山站」下。',
+        nav: { label: '沙坪坝站导航', url: amap('沙坪坝站', '重庆') }
       },
       {
-        when: '12/31 周四 11:55 落地 & 14:43 – 16:05',
-        badge: '他 · 已出票',
-        badgeCls: 'badge-him',
-        title: '深圳飞天府 T2 + K6205 成都东 → 峨眉山站',
-        specs: ['20寸登机箱免托运', '天府18转7号线55m抵东站'],
-        note: '钢齿冰爪勿随身带去机场安检；天府 T2 负一层坐 18 号线到底火车南站换 7 号线抵成都东站，终点三字「峨眉山站」下。'
+        kind: 'rail',
+        icon: 'i-plane',
+        carrier: '航铁联程客票 · 2026-12-31 周四',
+        status: '他 · 已出票',
+        fromVal: '11:55 落地',
+        fromPlace: '天府T2 → 成都东',
+        code: 'K6205',
+        subDur: '14:43 发车',
+        toVal: '16:05',
+        toPlace: '峨眉山站',
+        isDateSize: true,
+        cells: [
+          { k: '随身行李', v: '20寸箱免托运', accent: true },
+          { k: '机场接驳', v: '18号线转7号线' },
+          { k: '下车站点', v: '终点峨眉山站' }
+        ],
+        note: '钢齿冰爪勿带去机场安检；天府T2负一层18号线到底火车南站换7号线（55分钟 ¥11）于13:38抵成都东站乘14:43 K6205。',
+        nav: { label: '成都东站导航', url: amap('成都东站', '成都') }
       },
       {
-        when: '12/31 周四 入住 1 晚',
-        badge: '住宿 · 已订',
-        badgeCls: 'badge-duo',
-        title: '峨眉山大酒店（静雅北苑汤屋）',
-        specs: ['北苑7楼天然真氡硫私汤', '距客运中心平路350米'],
-        note: '09:30–17:00 可电联酒店约高铁接站；01/01 早 07:25 退房将两只行李箱免费寄存在一楼总台，17:30 回来取箱。'
+        kind: 'stay',
+        icon: 'i-hotel',
+        carrier: '酒店预订确认单 · 1 晚真氡私汤',
+        status: '已预订锁房',
+        venueTitle: '峨眉山大酒店（静雅北苑汤屋）',
+        photos: [
+          { src: 'images/hotel-emei-room.jpg', cap: '静雅北苑汤屋 · 7楼顶层50㎡大床房' },
+          { src: 'images/hotel-emei-tub.jpg', cap: '静雅北苑汤屋 · 入户天然真氡硫泡池' },
+          { src: 'images/hotel-emei-ext.jpg', cap: '峨眉山大酒店 · 距客运中心350米' }
+        ],
+        fromVal: '12/31 16:00',
+        fromPlace: '办理入住',
+        code: '住 1 晚',
+        subDur: '北苑7楼 50㎡',
+        toVal: '01/01 07:25',
+        toPlace: '退房免费存箱',
+        isDateSize: true,
+        cells: [
+          { k: '房型配置', v: '2.2m大床+入户私汤', accent: true },
+          { k: '上山距离', v: '步行4分钟达车站', accent: true },
+          { k: '行李服务', v: '一楼总台免费寄存' }
+        ],
+        note: '09:30–17:00 可电联酒店约高铁接站；01/01 早退房把两只行李箱存一楼总台，17:30 下山逛吃完回来取箱。',
+        nav: { label: '导航峨眉山大酒店', url: amap('峨眉山大酒店', '峨眉山') }
       },
       {
-        when: '01/01 周五 07:00 – 08:00 时段',
-        badge: '景区 · 已出票 ¥500',
-        badgeCls: 'badge-duo',
-        title: '峨眉山全山门票 + 全山往返观光车 + 金顶上下行索道（双人）',
-        specs: ['黄湾/高铁/报国寺出发', '全程刷二代身份证原件'],
-        note: '无需换纸质票，观光车与索道均直接刷两人实体身份证。若早起晚于 08:00，在「峨眉山旅游官方平台」小程序订单页免费改签后续时段。'
+        kind: 'stay',
+        icon: 'i-ticket',
+        carrier: '峨眉山景区官方联票 · 2027-01-01 周五',
+        status: '双人 ¥500 已出票',
+        venueTitle: '全山门票 + 全山往返观光车 + 金顶上下行索道',
+        photos: [
+          { src: 'images/hero-jinding-snow.jpg', cap: '3077m 金顶十方普贤雪后云海' },
+          { src: 'images/scenery-02-cablecar.jpg', cap: '金顶往返索道 · 5分钟穿云直达' }
+        ],
+        fromVal: '07:00-08:00',
+        fromPlace: '报国寺客运中心',
+        code: '车+索往返',
+        subDur: '双人全价套票',
+        toVal: '3077m',
+        toPlace: '峨眉山金顶',
+        isDateSize: true,
+        cells: [
+          { k: '过闸凭证', v: '刷二代身份证原件', accent: true },
+          { k: '费用明细', v: '门票220+车180+索100' },
+          { k: '超时兜底', v: '小程序订单免费改签' }
+        ],
+        note: '全程无需换取纸质票，观光车与金顶索道均直接刷两人实体身份证过闸；下山观光车前20分钟记得贴晕车贴。',
+        nav: { label: '导航旅游客运中心', url: amap('峨眉山旅游客运中心', '峨眉山') }
       },
       {
-        when: '01/01 周五 18:30 – 19:46',
-        badge: '双人 · 已出票',
-        badgeCls: 'badge-duo',
-        title: 'K6200 峨眉山 → 成都东',
-        specs: ['车程 1小时16分', '17:30 回酒店取箱赴站'],
-        note: '下午在东门美食街吃完豆腐脑咔饼冰粉后，17:30 回峨眉山大酒店大堂取箱，打车 8 分钟到峨眉山站。'
+        kind: 'rail',
+        icon: 'i-train',
+        carrier: '12306 铁路电子客票 · 2027-01-01 周五',
+        status: '双人 · 已出票',
+        fromVal: '18:30',
+        fromPlace: '峨眉山站',
+        code: 'K6200',
+        subDur: '历时 1h16m',
+        toVal: '19:46',
+        toPlace: '成都东站',
+        cells: [
+          { k: '取箱时间', v: '17:30 回酒店大堂', accent: true },
+          { k: '赴站交通', v: '打车 8 分钟抵站' },
+          { k: '抵蓉接驳', v: '地铁2号线3站到酒店' }
+        ],
+        note: '下午在东门美食街从容吃完豆腐脑咔饼冰粉后，17:30 回峨眉山大酒店取箱打车赴峨眉山站。',
+        nav: { label: '峨眉山站导航', url: amap('峨眉山站', '峨眉山') }
       },
       {
-        when: '01/01 – 01/03 连住 2 晚',
-        badge: '住宿 · 已订',
-        badgeCls: 'badge-duo',
-        title: '成都九眼桥东大路地铁站亚朵酒店',
-        specs: ['地铁2号线东大路站', '距成都东站3站/8分钟'],
-        note: '成都东站不出站坐地铁 2 号线（犀浦方向）3 站即达，连住两晚零搬箱，去春熙路太古里、人民公园与返程东站都很顺。'
+        kind: 'stay',
+        icon: 'i-hotel',
+        carrier: '酒店预订确认单 · 连住 2 晚免搬箱',
+        status: '已预订锁房',
+        venueTitle: '成都九眼桥东大路地铁站亚朵酒店',
+        photos: [
+          { src: 'images/hotel-cd-atour-room.jpg', cap: '成都东大路亚朵 · 全景落地窗客房' },
+          { src: 'images/hotel-cd-atour-ext.jpg', cap: '成都九眼桥东大路亚朵酒店外观' },
+          { src: 'images/cd-jiuyanqiao.jpg', cap: '近九眼桥安顺廊桥锦江夜景' }
+        ],
+        fromVal: '01/01 20:05',
+        fromPlace: '抵店入住',
+        code: '连住 2 晚',
+        subDur: '4.9分高评亚朵',
+        toVal: '01/03 09:20',
+        toPlace: '退房赴成都东站',
+        isDateSize: true,
+        cells: [
+          { k: '地铁直达', v: '2号线东大路站', accent: true },
+          { k: '距成都东站', v: '仅 3 站 / 8 分钟', accent: true },
+          { k: '特色配套', v: '普兰特床品+深夜粥到' }
+        ],
+        note: '成都东站不出地面转地铁2号线（犀浦方向）3站即达，01/02 整天在成都零搬箱慢逛，01/03 早8分钟回东站返程。',
+        nav: { label: '导航成都东大路亚朵', url: amap('成都九眼桥东大路地铁站亚朵酒店', '成都') }
       },
       {
-        when: '01/03 周日 10:41 & 10:44',
-        badge: '返程高铁',
-        badgeCls: 'badge-duo',
-        title: '他 T7 (10:41→18:35 深圳北) / 她 G8507 (10:44→11:46 沙坪坝)',
-        specs: ['09:20 亚朵退房坐2号线赴东站', '两人同刻进站候车'],
-        note: '男方 T7 已出票一车直达深圳北；女方 10:44 G8507（或 12:20 G8511 / 15:54 G8517）抵沙坪坝转地铁 1 号线+璧铜线回铜梁。'
+        kind: 'rail',
+        icon: 'i-train',
+        carrier: '12306 双线同步返程 · 2027-01-03 周日',
+        status: 'T7 已出票 / 同刻发车',
+        fromVal: '10:41 / 44',
+        fromPlace: '成都东站',
+        code: 'T7 & G8507',
+        subDur: '发车仅差3分钟',
+        toVal: '深 / 渝',
+        toPlace: '深圳北 & 沙坪坝',
+        isDateSize: true,
+        cells: [
+          { k: '他 (已出票)', v: '10:41 T7 → 18:35深圳北', accent: true },
+          { k: '她 (成渝城际)', v: '10:44 G8507 → 11:46沙坪坝' },
+          { k: '她返铜梁', v: '1号线至璧山换璧铜线' }
+        ],
+        note: '09:20 从东大路亚朵退房坐2号线8分钟直达成都东站同步候车（女方若想下午晚走亦可选 12:20 G8511 或 15:54 G8517）。',
+        nav: { label: '成都东站导航', url: amap('成都东站', '成都') }
       }
     ];
 
@@ -1773,6 +2506,13 @@
       { id: 'p_snack', cat: 'care', title: '巧克力 / 牛肉干小零食（锁进拉链双肩包）', sub: '猴子只抢手提塑料袋，零食绝不外露' }
     ];
 
+    // Registry of photo galleries for Lightbox viewing
+    const GALLERY_MAP = new Map();
+    function registerGallery(key, photos) {
+      GALLERY_MAP.set(key, photos);
+      return key;
+    }
+
     // Render Timeline
     const timelineRoot = document.getElementById('timeline-root');
     let activeDay = 'all';
@@ -1782,6 +2522,47 @@
       if (who === 'her') return 'badge-her';
       if (who === 'him') return 'badge-him';
       return 'badge-duo';
+    }
+
+    function renderMiniPass(t) {
+      return `
+        <div class="mini-pass num">
+          <div class="mini-pass-route">
+            <div>
+              <span class="mini-pass-time">${t.fromTime}</span>
+              <span class="mini-pass-stn">${t.fromStn}</span>
+            </div>
+            <div class="mini-pass-mid">
+              <span class="mini-pass-code">${t.code}</span>
+              <span class="mini-pass-line" aria-hidden="true"></span>
+              <span class="mini-pass-dur">${t.dur}</span>
+            </div>
+            <div class="mini-pass-end">
+              <span class="mini-pass-time">${t.toTime}</span>
+              <span class="mini-pass-stn">${t.toStn}</span>
+            </div>
+          </div>
+          <div class="mini-pass-stub">
+            <span>${t.stubLeft}</span>
+            <span>${t.stubRight}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGallery(galKey, photos) {
+      registerGallery(galKey, photos);
+      const count = Math.min(4, photos.length);
+      return `
+        <div class="hd-gallery" data-count="${count}">
+          ${photos.map((p, idx) => `
+            <button type="button" class="hd-thumb" data-gal="${galKey}" data-idx="${idx}" aria-label="查看高清大图：${p.cap}">
+              <img src="${p.src}" alt="${p.cap}" loading="lazy">
+              <span class="hd-cap">${p.cap}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
     }
 
     function renderTimeline() {
@@ -1818,6 +2599,8 @@
                         ${s.specs.map(sp => `<span class="spec-chip">${sp}</span>`).join('')}
                       </div>
                     ` : ''}
+                    ${s.ticket ? renderMiniPass(s.ticket) : ''}
+                    ${s.photos && s.photos.length ? renderGallery(`tl_${s.id}`, s.photos) : ''}
                     <p class="tl-note">${s.note}</p>
                     ${s.links && s.links.length ? `
                       <div class="tl-actions">
@@ -1839,7 +2622,6 @@
                           <ul class="more-list">
                             ${s.moreList.map(item => `<li>${item}</li>`).join('')}
                           </ul>
-                          ${s.photo ? `<img class="more-photo" src="${s.photo}" alt="${s.title}" loading="lazy">` : ''}
                         </div>
                       </details>
                     ` : ''}
@@ -1853,22 +2635,139 @@
       syncLiveProgress();
     }
 
-    // Render Tickets Ledger
-    document.getElementById('ledger-root').innerHTML = BOOKINGS.map(b => `
-      <li class="ledger-item">
-        <div class="ledger-top">
-          <span class="num">${b.when}</span>
-          <span class="badge ${b.badgeCls}">${b.badge}</span>
-        </div>
-        <h3 class="ledger-title">${b.title}</h3>
-        <div class="spec-row num">
-          ${b.specs.map(sp => `<span class="spec-chip">${sp}</span>`).join('')}
-        </div>
-        <p class="ledger-note">${b.note}</p>
-      </li>
-    `).join('');
+    // Render Authentic Boarding Passes & Hotel Vouchers
+    document.getElementById('passes-root').innerHTML = PASSES.map((p, idx) => {
+      const galKey = p.photos ? registerGallery(`pass_${idx}`, p.photos) : '';
+      const valCls = p.isDateSize ? 'pass-big-val is-date' : 'pass-big-val';
+      return `
+        <article class="pass-card num">
+          ${p.photos ? `
+            <button type="button" class="pass-cover" data-gal="${galKey}" data-idx="0" aria-label="查看实景高清图集：${p.venueTitle}">
+              <img src="${p.photos[0].src}" alt="${p.photos[0].cap}" loading="lazy">
+              <span class="pass-cover-tag">高清实景 ${p.photos.length} 张</span>
+            </button>
+          ` : ''}
+          <div class="pass-top ${p.kind === 'rail' ? 'is-rail' : 'is-stay'}">
+            <span class="pass-carrier">
+              <svg class="icon"><use href="#${p.icon}"/></svg>
+              ${p.carrier}
+            </span>
+            <span>${p.status}</span>
+          </div>
+          <div class="pass-main">
+            ${p.venueTitle ? `<h3 class="pass-venue-title">${p.venueTitle}</h3>` : ''}
+            <div class="pass-route-grid">
+              <div>
+                <span class="${valCls}">${p.fromVal}</span>
+                <span class="pass-place">${p.fromPlace}</span>
+              </div>
+              <div class="pass-center">
+                <span class="pass-code-pill">${p.code}</span>
+                <span class="pass-arrow" aria-hidden="true"></span>
+                <span class="pass-sub-dur">${p.subDur}</span>
+              </div>
+              <div class="pass-col-end">
+                <span class="${valCls}">${p.toVal}</span>
+                <span class="pass-place">${p.toPlace}</span>
+              </div>
+            </div>
+          </div>
+          <div class="pass-tear" aria-hidden="true">
+            <div class="pass-tear-line"></div>
+          </div>
+          <div class="pass-stub-grid">
+            ${p.cells.map(c => `
+              <div>
+                <span class="stub-cell-label">${c.k}</span>
+                <span class="stub-cell-val ${c.accent ? 'is-accent' : ''}">${c.v}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pass-foot">
+            <span class="pass-foot-note">${p.note}</span>
+            ${p.nav ? `
+              <a class="action-link" href="${p.nav.url}" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#i-pin"/></svg>
+                ${p.nav.label}
+              </a>
+            ` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
 
-    // Packing Checklist State (migrates existing checks from v2 if present)
+    // Fullscreen HD Lightbox Controller
+    const lbDialog = document.getElementById('lb-dialog');
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
+    const lbCount = document.getElementById('lb-count');
+    const lbPrev = document.getElementById('lb-prev');
+    const lbNext = document.getElementById('lb-next');
+    let activeGalPhotos = [];
+    let activeGalIdx = 0;
+
+    function updateLightboxSlide() {
+      if (!activeGalPhotos.length) return;
+      const item = activeGalPhotos[activeGalIdx];
+      lbImg.src = item.src;
+      lbImg.alt = item.cap;
+      lbCaption.textContent = item.cap;
+      lbCount.textContent = `${activeGalIdx + 1} / ${activeGalPhotos.length}`;
+      const multi = activeGalPhotos.length > 1;
+      lbPrev.hidden = !multi;
+      lbNext.hidden = !multi;
+    }
+
+    function openLightbox(galKey, startIdx) {
+      const list = GALLERY_MAP.get(galKey);
+      if (!list || !list.length) return;
+      activeGalPhotos = list;
+      activeGalIdx = Math.max(0, Math.min(list.length - 1, startIdx));
+      updateLightboxSlide();
+      lbDialog.showModal();
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-gal]');
+      if (!btn) return;
+      openLightbox(btn.dataset.gal, Number(btn.dataset.idx || 0));
+    });
+
+    lbPrev.addEventListener('click', () => {
+      activeGalIdx = (activeGalIdx - 1 + activeGalPhotos.length) % activeGalPhotos.length;
+      updateLightboxSlide();
+    });
+    lbNext.addEventListener('click', () => {
+      activeGalIdx = (activeGalIdx + 1) % activeGalPhotos.length;
+      updateLightboxSlide();
+    });
+    document.getElementById('lb-close').addEventListener('click', () => lbDialog.close());
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      lbDialog.addEventListener('click', (e) => {
+        if (e.target === lbDialog) lbDialog.close();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!lbDialog.open || activeGalPhotos.length <= 1) return;
+      if (e.key === 'ArrowLeft') lbPrev.click();
+      if (e.key === 'ArrowRight') lbNext.click();
+    });
+
+    let touchStartX = 0;
+    const lbStage = document.getElementById('lb-stage');
+    lbStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lbStage.addEventListener('touchend', (e) => {
+      if (activeGalPhotos.length <= 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (dx > 42) lbPrev.click();
+      else if (dx < -42) lbNext.click();
+    }, { passive: true });
+
+    // Packing Checklist State
     const PACK_STORAGE_KEY = 'emei_2027_pack_v3';
     let packState = {};
     try {
@@ -1996,15 +2895,15 @@
         const diffDays = Math.max(1, Math.ceil((firstMs - now) / 86400000));
         badgeEl.textContent = `距出发 ${diffDays} 天`;
         textEl.textContent = '12/31 10:30 铜梁璧铜线出发 / 11:55 飞抵天府 T2';
-        actionEl.textContent = '核对清单';
-        actionEl.onclick = () => switchView('pack');
+        actionEl.textContent = '看车票';
+        actionEl.onclick = () => switchView('tickets');
         return;
       }
 
       if (now > endMs) {
         badgeEl.textContent = '行程完成';
         textEl.textContent = '峨眉山金顶与成都 4 日行程已结束';
-        actionEl.textContent = '查看凭证';
+        actionEl.textContent = '看车票';
         actionEl.onclick = () => switchView('tickets');
         return;
       }
@@ -2033,7 +2932,7 @@
       };
     }
 
-    // Auto-hide top row on downward scroll to maximize reading space
+    // Auto-hide top row on downward scroll
     let lastScrollY = window.scrollY;
     const stickyChrome = document.getElementById('sticky-chrome');
     window.addEventListener('scroll', () => {
@@ -2046,7 +2945,7 @@
       lastScrollY = y;
     }, { passive: true });
 
-    // Theme Toggle (Light / Dark)
+    // Theme Toggle
     const schemeMeta = document.querySelector('meta[name="color-scheme"]');
     const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
     function currentEffectiveTheme() {
@@ -2172,7 +3071,13 @@
       try {
         const sumUrl = 'https://api.open-meteo.com/v1/forecast?latitude=29.5205&longitude=103.3368&elevation=3077&current=temperature_2m,weather_code,wind_speed_10m&hourly=cloud_cover_850hPa,cloud_cover_700hPa&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise&timezone=Asia%2FShanghai&forecast_days=14';
         const footUrl = 'https://api.open-meteo.com/v1/forecast?latitude=29.5673&longitude=103.4375&elevation=550&current=temperature_2m,weather_code&timezone=Asia%2FShanghai&forecast_days=1';
-        const [sRes, fRes] = await Promise.all([fetch(sumUrl), fetch(footUrl)]);
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 5000);
+        const [sRes, fRes] = await Promise.all([
+          fetch(sumUrl, { signal: ctrl.signal }),
+          fetch(footUrl, { signal: ctrl.signal })
+        ]);
+        clearTimeout(tid);
         if (!sRes.ok || !fRes.ok) return;
         const sum = await sRes.json();
         const foot = await fRes.json();
@@ -2216,6 +3121,17 @@
 
     renderTimeline();
     renderPacking();
+    if (location.hash === '#tickets') {
+      switchView('tickets');
+    } else if (location.hash === '#pack') {
+      switchView('pack');
+    } else if (['#d0', '#d1', '#d2', '#d3'].includes(location.hash)) {
+      const btn = document.querySelector(`.day-btn[data-day="${location.hash.slice(1)}"]`);
+      if (btn) btn.click();
+    } else if (location.hash) {
+      const el = document.getElementById(location.hash.slice(1));
+      if (el) el.scrollIntoView({ behavior: 'instant' });
+    }
     loadLiveWeather();
   </script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "emei-2027-v14";
+const CACHE_NAME = "emei-2027-v15";
 const CORE_ASSETS = ["./", "./index.html"];
 
 self.addEventListener("install", (e) => {

@@ -2513,14 +2513,17 @@
       { id: 'p_snack', cat: 'care', title: '巧克力 / 牛肉干小零食（锁进拉链双肩包）', sub: '猴子只抢手提塑料袋，零食绝不外露' }
     ];
 
-    // Multi-CDN zero-VPN image resolver & automatic fallback (VPS <-> jsDelivr <-> local)
-    const IS_GH_IO = location.hostname.endsWith('github.io');
+    // Multi-CDN zero-VPN image resolver & automatic fallback (Cloudflare jsDelivr -> GCore jsDelivr -> local -> VPS)
+    const JSD_CF_BASE = 'https://testingcf.jsdelivr.net/gh/moshu023/emei-2027@80afa2e/';
+    const JSD_GC_BASE = 'https://gcore.jsdelivr.net/gh/moshu023/emei-2027@80afa2e/';
     const VPS_BASE = 'https://154-23-196-107.plesk.page/';
-    const JSD_BASE = 'https://testingcf.jsdelivr.net/gh/moshu023/emei-2027@main/';
 
     function primaryImgUrl(relPath) {
       if (!relPath || relPath.startsWith('data:')) return relPath;
-      return IS_GH_IO ? (VPS_BASE + relPath) : relPath;
+      if (location.protocol === 'file:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+        return relPath;
+      }
+      return JSD_CF_BASE + relPath;
     }
 
     window.handleImgFallback = function(imgEl) {
@@ -2529,10 +2532,13 @@
       const step = Number(imgEl.dataset.fbStep || 0);
       if (step === 0) {
         imgEl.dataset.fbStep = '1';
-        imgEl.src = JSD_BASE + rel;
+        imgEl.src = JSD_GC_BASE + rel;
       } else if (step === 1) {
         imgEl.dataset.fbStep = '2';
-        imgEl.src = IS_GH_IO ? rel : (VPS_BASE + rel);
+        imgEl.src = rel;
+      } else if (step === 2) {
+        imgEl.dataset.fbStep = '3';
+        imgEl.src = VPS_BASE + rel;
       }
     };
 
